@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co-operative Inspector General Knowledge — Full-Length Mock Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..800;1,8..60,400..600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fc;
+      --border: #dce0ec;
+      --border-strong: #bcc4da;
+      --ink: #151929;
+      --ink-muted: #4e5672;
+      --primary: #334155;
+      --primary-dark: #1e293b;
+      --primary-soft: #f1f5f9;
+      --accent: #b45309;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --purple: #7c3aed;
+      --tip-bg: #fffbeb;
+      --tip-border: #fcd34d;
+      --tip-ink: #78350f;
+      --shadow: 0 8px 28px rgba(21, 25, 41, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Source Serif 4', 'Noto Sans Kannada', Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+    }
+    .kn { font-family: 'Source Serif 4', 'Noto Sans Kannada', Georgia, serif; line-height: 1.78; }
+    button { font-family: inherit; cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      color: #fff;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.28);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+    .brand-sub { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #cbd5e1; font-weight: 600; }
+    .brand-title { font-size: 17px; font-weight: 700; color: #fff; }
+    .topbar-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-dark {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #eef2ff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .timer-pill {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .timer-pill.warn { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 48px; }
+
+    /* Start Screen */
+    .start-card {
+      max-width: 960px;
+      margin: 10px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .start-hero {
+      padding: 32px 32px 26px;
+      background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .tag-row {
+      display: inline-flex;
+      align-items: center;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .start-hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .start-hero p { color: var(--ink-muted); font-size: 15px; max-width: 790px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 600; margin-bottom: 4px; }
+    .stat-val { font-size: 20px; font-weight: 800; }
+
+    .start-body { padding: 24px 32px 30px; display: flex; flex-direction: column; gap: 22px; }
+    .section-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); font-weight: 700; margin-bottom: 10px; }
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .topic-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topic-chip span { background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .mode-card {
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      transition: all 0.15s;
+    }
+    .mode-card:hover { border-color: var(--border-strong); }
+    .mode-card.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.14); }
+    .mode-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .mode-title { font-size: 15px; font-weight: 700; }
+    .mode-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: var(--primary); }
+    .mode-card.selected .mode-badge { background: var(--primary); color: #fff; }
+    .mode-desc { font-size: 13px; color: var(--ink-muted); }
+
+    .resume-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .resume-banner p { font-size: 13.5px; color: #78350f; font-weight: 500; }
+
+    .start-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .footnote { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(51, 65, 85, 0.24); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #fff; color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-amber { background: var(--accent); color: #fff; }
+    .btn-amber:hover { background: #92400e; }
+    .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 9px; }
+
+    /* Topic Bar */
+    .sec-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .sec-tab {
+      white-space: nowrap;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+    }
+    .sec-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Test Workspace */
+    .test-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; align-items: start; }
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .q-header {
+      padding: 15px 22px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-meta-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .q-num { background: var(--primary); color: #fff; font-size: 13px; font-weight: 800; padding: 4px 11px; border-radius: 8px; }
+    .q-sec-pill { background: #e2e8f0; color: #1e293b; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+
+    .q-body { padding: 24px 24px 20px; }
+    .q-stem { font-size: 16.5px; font-weight: 600; color: var(--ink); white-space: pre-line; margin-bottom: 14px; }
+    .q-fig-wrap {
+      margin: 0 0 18px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .q-fig-wrap img { display: block; max-width: 100%; max-height: 290px; height: auto; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      transition: all 0.14s;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #f8f9ff; }
+    .opt-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .opt-main { font-size: 15px; font-weight: 500; color: var(--ink); padding-top: 2px; }
+
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.selected .opt-key { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+    .opt-btn.correct .opt-key { background: var(--success); border-color: var(--success); color: #fff; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .opt-btn.wrong .opt-key { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .practice-feedback { margin-top: 15px; padding: 11px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 600; }
+    .practice-feedback.ok { background: var(--success-soft); border: 1px solid #86efac; color: #166534; }
+    .practice-feedback.bad { background: var(--danger-soft); border: 1px solid #fca5a5; color: #991b1b; }
+
+    .tip-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--tip-ink);
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .tip-box strong { color: #92400e; }
+
+    .q-footer {
+      padding: 15px 22px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-footer-left, .q-footer-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kbd-hint { font-size: 11.5px; color: var(--ink-muted); padding: 0 22px 12px; background: var(--surface-soft); }
+
+    /* Sidebar */
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position: sticky;
+      top: 84px;
+    }
+    .sidebar-title { font-size: 14px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--ink-muted); }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .dot { width: 11px; height: 11px; border-radius: 4px; display: inline-block; }
+    .dot.ans { background: var(--primary); }
+    .dot.mark { background: var(--purple); }
+    .dot.both { background: #d97706; }
+    .dot.none { background: #e2e6f0; border: 1px solid var(--border-strong); }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 16px;
+    }
+    .p-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8f9fc;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .p-btn:hover { border-color: var(--primary); }
+    .p-btn.current { box-shadow: 0 0 0 2.5px #0f172a; }
+    .p-btn.answered { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .p-btn.marked { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .p-btn.marked-answered { background: #d97706; border-color: #d97706; color: #fff; }
+
+    /* Results */
+    .results-wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .score-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .score-big { font-size: 44px; font-weight: 800; line-height: 1.05; }
+    .score-sub { color: #cbd5e1; font-size: 14px; margin-top: 4px; }
+    .score-kpis { display: grid; grid-template-columns: repeat(4, minmax(95px, 1fr)); gap: 10px; }
+    .kpi-box { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 12px; padding: 12px 14px; text-align: center; }
+    .kpi-num { font-size: 20px; font-weight: 800; }
+    .kpi-lbl { font-size: 11px; color: #e0e7ff; text-transform: uppercase; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .panel h2 { font-size: 18px; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 11.5px; text-transform: uppercase; color: var(--ink-muted); background: var(--surface-soft); }
+    .status-pill { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+    .status-strong { background: #dcfce7; color: #166534; }
+    .status-mid { background: #fef3c7; color: #92400e; }
+    .status-weak { background: #fee2e2; color: #991b1b; }
+
+    .review-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink-muted); font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .review-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+    .review-item.rev-correct { border-left: 4px solid var(--success); }
+    .review-item.rev-wrong { border-left: 4px solid var(--danger); }
+    .review-item.rev-skip { border-left: 4px solid #94a3b8; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .review-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .rev-opt { font-size: 13px; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-soft); }
+    .rev-opt.is-key { background: var(--success-soft); border-color: #86efac; color: #14532d; font-weight: 600; }
+    .rev-opt.is-wrong { background: var(--danger-soft); border-color: #fca5a5; color: #7f1d1d; font-weight: 600; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+    }
+    .modal-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .modal-box p { font-size: 14px; color: var(--ink-muted); margin-bottom: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (max-width: 920px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .mode-grid, .test-layout, .review-opts { grid-template-columns: 1fr; }
+      .sidebar-card { position: static; }
+      .score-kpis { grid-template-columns: repeat(2, 1fr); width: 100%; }
+    }
+  
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #0f172a;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-line;
+    }
+    .passage-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .q-stem-sub {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      white-space: pre-line;
+    }
+    .opt-sub {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+  
+    .opt-svg { display: inline-flex; align-items: center; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">GK</div>
+        <div>
+          <div class="brand-sub">Co-operative Inspector Recruitment Exam • General Knowledge Paper-1</div>
+          <div class="brand-title">Full-Length Mock Test (100 Qs)</div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill-dark">Based on 30-12-2023 Paper</span>
+        <span class="pill-dark">100 Qs • +1 / −0.25</span>
+        <div class="timer-pill hidden" id="timerDisplay">⏱ 120:00</div>
+        <button type="button" class="btn btn-amber btn-sm hidden" id="topSubmitBtn">Submit Test</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="start-card">
+      <div class="start-hero">
+        <div class="tag-row">Recreated GK Paper • Answer Key + 1-Line Tips/Mnemonics</div>
+        <h1>Co-operative Inspector &mdash; General Knowledge Mock Test</h1>
+        <p>Complete 100-question General Knowledge paper recreated from a Co-operative Inspector recruitment exam (General Knowledge Paper-1, 30-12-2023), covering Geography &amp; Environment, Polity &amp; Governance, Economy, Science, History &amp; Culture, Karnataka GK, Sociology and Reasoning &amp; Aptitude, in the standard (1)&ndash;(4) OMR format, graded with a 1-line rule, fact, or mnemonic on every question.</p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-label">Total Questions</div><div class="stat-val">100 MCQs</div></div>
+          <div class="stat-box"><div class="stat-label">Maximum Marks</div><div class="stat-val">100 Marks</div></div>
+          <div class="stat-box"><div class="stat-label">Answering Time</div><div class="stat-val">120 Minutes</div></div>
+          <div class="stat-box"><div class="stat-label">Marking Scheme</div><div class="stat-val"><span style="color:var(--success)">+1</span> / <span style="color:var(--danger)">−0.25</span></div></div>
+        </div>
+      </div>
+
+      <div class="start-body">
+        <div id="resumeBanner" class="resume-banner hidden">
+          <p id="resumeText">Unfinished attempt saved locally.</p>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="resumeBtn">Resume Attempt</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="discardBtn">Start Fresh</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Official Section Breakdown (100 Questions)</div>
+          <div class="topic-chips" id="topicSummaryChips"></div>
+        </div>
+
+        <div>
+          <div class="section-label">Choose Test Mode</div>
+          <div class="mode-grid">
+            <button type="button" class="mode-card selected" data-mode="exam">
+              <div class="mode-top">
+                <span class="mode-title">Exam Mode (Timed)</span>
+                <span class="mode-badge">120 Mins</span>
+              </div>
+              <div class="mode-desc">Full 2-hour KPSC countdown timer (+1 / −0.25 negative marking). Answer keys, 1-line grammar rules &amp; facts, section analytics, and CSV export unlock after submitting.</div>
+            </button>
+            <button type="button" class="mode-card" data-mode="practice">
+              <div class="mode-top">
+                <span class="mode-title">Practice Mode (Instant Key + Tip)</span>
+                <span class="mode-badge">Self-Paced</span>
+              </div>
+              <div class="mode-desc">Verify each answer immediately with a crisp 1-line Kannada/English grammar principle or Computer Knowledge fact.</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <span class="footnote">Recreated from the paper and graded out of 100; a few answers (Q22, Q63, Q67, Q94) are best-judgment where no official key was available &mdash; verify against the official key chart if you have one. Typography: Source Serif 4.</span>
+          <button type="button" class="btn btn-primary" id="startBtn">Start Mock Test →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST SCREEN -->
+    <section id="testScreen" class="hidden">
+      <div class="sec-bar" id="topicFilterBar"></div>
+      <div class="test-layout">
+        <div class="question-card">
+          <div class="q-header">
+            <div class="q-meta-left">
+              <span class="q-num" id="qNumBadge">Q 1 / 100</span>
+              <span class="q-sec-pill" id="qTopicBadge">Computer Knowledge</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="markBtn">☆ Mark for Review</button>
+          </div>
+
+          <div class="q-body">
+            <div class="passage-box hidden" id="rcPassageBox">
+              <div class="passage-title" id="rcPassageTitle">Reading Comprehension Passage</div>
+              <div id="rcPassageText"></div>
+            </div>
+            <div class="q-stem kn" id="qStemMain"></div>
+            <div class="q-stem-sub kn hidden" id="qStemSub"></div>
+            <div id="qDiagramBox" class="hidden"></div>
+            <div class="options-list" id="optionsList"></div>
+            <div class="practice-feedback hidden" id="practiceFeedback"></div>
+            <div class="tip-box kn hidden" id="practiceTip"></div>
+          </div>
+
+          <div class="q-footer">
+            <div class="q-footer-left">
+              <button type="button" class="btn btn-secondary btn-sm" id="prevBtn">← Previous</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearBtn">Clear</button>
+            </div>
+            <div class="q-footer-right">
+              <button type="button" class="btn btn-primary btn-sm" id="nextBtn">Save &amp; Next →</button>
+            </div>
+          </div>
+          <div class="kbd-hint">Shortcuts: 1–4 or A–D select option • ← / → navigate • M mark for review • X clear</div>
+        </div>
+
+        <aside class="sidebar-card">
+          <div class="sidebar-title">
+            <span>Question Palette</span>
+            <span id="answeredCounter" style="font-size:12px;color:var(--primary);">0 / 100</span>
+          </div>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="dot ans"></span><span id="cntAns">Answered: 0</span></div>
+            <div class="legend-item"><span class="dot none"></span><span id="cntUnans">Unanswered: 100</span></div>
+            <div class="legend-item"><span class="dot mark"></span><span id="cntMark">Marked: 0</span></div>
+            <div class="legend-item"><span class="dot both"></span><span id="cntBoth">Ans+Mark: 0</span></div>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <button type="button" class="btn btn-amber" style="width:100%;" id="sideSubmitBtn">Submit &amp; View Scorecard</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="results-wrap hidden">
+      <div class="score-hero">
+        <div>
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#cbd5e1;font-weight:700;margin-bottom:6px;">Co-operative Inspector GK Mock Test • Scorecard</div>
+          <div class="score-big" id="finalScoreText">0 / 100</div>
+          <div class="score-sub" id="finalMetaText">Accuracy: 0% • Negative Penalty: −0.25/wrong</div>
+        </div>
+        <div class="score-kpis">
+          <div class="kpi-box"><div class="kpi-num" id="kpiCorrect">0</div><div class="kpi-lbl">Correct (+1)</div></div>
+          <div class="kpi-box"><div class="kpi-num" id="kpiWrong">0</div><div class="kpi-lbl">Wrong (−0.25)</div></div>
+          <div class="kpi-box"><div class="kpi-num" id="kpiSkip">0</div><div class="kpi-lbl">Skipped</div></div>
+          <div class="kpi-box"><div class="kpi-num" id="kpiAcc">0%</div><div class="kpi-lbl">Accuracy</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Section-Wise Performance Analytics</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">⬇ Export CSV Scorecard</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="retakeBtn">↻ Retake Test</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Questions</th>
+                <th>Correct</th>
+                <th>Wrong</th>
+                <th>Skipped</th>
+                <th>Net Marks</th>
+                <th>Accuracy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="topicTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Detailed Key &amp; 1-Line Rule/Fact Revision Review</h2>
+          <div class="review-filters" id="reviewFilters">
+            <button type="button" class="filter-btn active" data-filter="all">All (100)</button>
+            <button type="button" class="filter-btn" data-filter="wrong">Wrong</button>
+            <button type="button" class="filter-btn" data-filter="skip">Unattempted</button>
+            <button type="button" class="filter-btn" data-filter="correct">Correct</button>
+            <button type="button" class="filter-btn" data-filter="marked">Marked</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="submitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-box">
+      <h3 id="submitModalTitle">Submit Mock Test?</h3>
+      <p id="submitModalMsg">Are you ready to submit and grade your answers?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="cancelSubmitBtn">Continue Test</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmSubmitBtn">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "section": "Geography & Environment", "stem": "What was the main aim of the Montreal Protocol?", "options": ["To reduce the use of automobiles.", "Trading of carbon dioxide emissions.", "To reduce the emissions of greenhouse gases.", "To reduce the production of ozone-destroying agents like CFCs and Halons."], "answer": 4, "tip": "Montreal Protocol targets ozone-depleting CFCs/Halons, not greenhouse gases broadly."}, {"id": 2, "section": "Polity & Governance", "stem": "Which of the following are main Heads of NITI Aayog? a. Design policy & programme framework b. Foster co-operative federation c. Monitoring and Evaluation d. Think tank & Knowledge Hub e. Controlling State Government", "options": ["a, c, d only", "a, b, c, d", "a, b, c only", "a, b only"], "answer": 2, "tip": "NITI Aayog fosters cooperative federalism; it never controls state governments."}, {"id": 3, "section": "Geography & Environment", "stem": "Contour bunding is a method of soil conservation used in -", "options": ["Desert margins, liable to strong wind action.", "Low flat plains, close to stream courses, liable to flooding.", "Scrublands, liable to spread of weed growth.", "None of these"], "answer": 4, "tip": "Contour bunding suits gently sloping terrain, not any of the listed cases."}, {"id": 4, "section": "Geography & Environment", "stem": "Bushman Tribe is majorly found in", "options": ["Atacama Desert", "Kalahari Desert", "Sahara Desert", "Sonoran Desert"], "answer": 2, "tip": "Mnemonic: Bushman (San people) = Kalahari Desert."}, {"id": 5, "section": "Geography & Environment", "stem": "Find the match: a. Benguela Current–Indian Ocean b. Agulhas Current–Atlantic Ocean c. Humboldt Current–Pacific Ocean d. Canary Current–Atlantic Ocean. Which pairs are correctly matched?", "options": ["a & b", "c & d", "b, c, d", "a, b, c, d"], "answer": 2, "tip": "Only Humboldt–Pacific and Canary–Atlantic are correctly paired."}, {"id": 6, "section": "Science", "stem": "Arrange these gases in atmosphere in decreasing order: a. Neon b. Krypton c. Hydrogen d. Helium", "options": ["d, b, a, c", "b, a, c, d", "c, b, d, a", "a, d, b, c"], "answer": 4, "tip": "By abundance: Neon > Helium > Krypton > Hydrogen."}, {"id": 7, "section": "Geography & Environment", "stem": "Which of the following industry is not correctly matched?", "options": ["Detroit – famous for manufacturing of aircraft and transport.", "Pittsburgh – famous for iron and steel industry.", "Manchester – famous for textile industry.", "Liverpool – famous for ship building."], "answer": 1, "tip": "Detroit is 'Motor City' for automobiles, not aircraft manufacturing."}, {"id": 8, "section": "Geography & Environment", "stem": "With reference to India, Didwana, Kuchaman, Sargol and Khatu are the names of", "options": ["Glaciers", "Mangrove areas", "Ramsar sites", "Saline lakes"], "answer": 4, "tip": "These are Rajasthan's well-known saline lakes."}, {"id": 9, "section": "Geography & Environment", "stem": "Which of the following statements are not correct about coral reefs? a. Corals propagate in tropical waters. b. Fresh water and highly saline water are suitable for coral development. c. Corals are highly fragile and vulnerable to climate. d. The ideal depth for coral growth is 65 to 85 m.", "options": ["a, b, d", "c & d", "Both a & c", "Both b & d"], "answer": 4, "tip": "Corals need normal-salinity, shallow (~10-25 m) water — b and d are wrong."}, {"id": 10, "section": "Geography & Environment", "stem": "Which among the following is not an example of a convergent plate boundary?", "options": ["Mount Fuji", "Mount Lassen", "Himalaya", "East African rift"], "answer": 4, "tip": "The East African Rift is a divergent, not convergent, boundary."}, {"id": 11, "section": "Geography & Environment", "stem": "Which one of the following is not correct?", "options": ["On 11th June 2007 a Buffer Zone of 148 Sq. Km. was added to Silent Valley National Park.", "Silent Valley area was notified as reserved forest in 1914.", "The Silent Valley movement is a very popular effort to keep the valley silent and control noise pollution.", "Silent Valley is an evergreen tropical forest in District of Kerala."], "answer": 3, "tip": "The Silent Valley movement opposed a hydro-electric dam, not noise pollution."}, {"id": 12, "section": "Geography & Environment", "stem": "The place situated between Little Andaman and South Andaman -", "options": ["10° Channel", "Duncan Passage", "9° Channel", "8° Channel"], "answer": 2, "tip": "Duncan Passage separates Little Andaman from South Andaman."}, {"id": 13, "section": "History & Culture", "stem": "Ministry of Culture has setup seven Zonal Cultural Centers (ZCCs) at -", "options": ["Dehradun, Chandigarh, Pune, Udaipur, Lucknow, Guwahati, Thanjavur", "Patiala, Udaipur, Nagpur, Prayagraj, Kolkata, Dimapur and Thanjavur", "Amritsar, Jaipur, Nagpur, Prayagraj, Kolkata, Kanyakumari, Thanjavur", "Jalandar, Jodhpur, Nagpur, Prayagraj, Kolkata, Thanjavur"], "answer": 2, "tip": "The 7 ZCC HQs: Patiala, Udaipur, Nagpur, Prayagraj, Kolkata, Dimapur, Thanjavur."}, {"id": 14, "section": "Karnataka GK", "stem": "Granite and granitic rocks cover ___ percentage of Karnataka's total geographical area.", "options": ["28", "48", "15", "75"], "answer": 4, "tip": "Granite/gneiss (Dharwar craton) covers roughly 75% of Karnataka."}, {"id": 15, "section": "Karnataka GK", "stem": "Districts and their importance: a. Bangalore–highest population density b. Belagavi–largest district c. Uttara Kannada–highest forest area d. Kodagu–smallest district. How many pairs correctly match?", "options": ["only one pair", "only two pairs", "only three pairs", "all four pairs"], "answer": 3, "tip": "a, b, c are true; Kodagu is not the smallest district (Bengaluru Urban is)."}, {"id": 16, "section": "Geography & Environment", "stem": "New Moore Island disappeared into the sea. It was claimed by which two neighbours?", "options": ["India and Pakistan", "India and Sri Lanka", "India and Bangladesh", "India and Myanmar"], "answer": 3, "tip": "New Moore (South Talpatti) Island was claimed by India and Bangladesh."}, {"id": 17, "section": "Karnataka GK", "stem": "Match the waterfalls with their river: i. Jog ii. Gokak iii. Magod iv. Chaya Bhavathi — a. Sharavathi b. Doni c. Ghataprabha d. Bedti", "options": ["a b c d", "a c d b", "a d b c", "c d b a"], "answer": 2, "tip": "Jog–Sharavathi, Gokak–Ghataprabha, Magod–Bedti, Chaya Bhavathi–Doni."}, {"id": 18, "section": "Polity & Governance", "stem": "Assertion (A): Gram panchayats improve education, health, sanitation, housing & land productivity. Reason (R): Gram panchayats work for poverty alleviation.", "options": ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is not the correct explanation of A.", "A is true but R is false.", "Both A and R are false."], "answer": 1, "tip": "Poverty alleviation work by panchayats directly explains these welfare gains."}, {"id": 19, "section": "Karnataka GK", "stem": "Karnataka's geographical area as a percentage of the country's total area is ___.", "options": ["2.4", "4.0", "5.8", "10.5"], "answer": 3, "tip": "Karnataka (~1.92 lakh km²) is about 5.8% of India's total area."}, {"id": 20, "section": "Polity & Governance", "stem": "Match: 1. Co-operative Society 2. Gram Panchayat 3. Self Help Groups 4. Primary Health Centre — a. Loan to purchase cattle b. Credit to farmers c. Public polio programme d. Supply of drinking water", "options": ["a b d c", "c b a d", "d a b c", "b d a c"], "answer": 4, "tip": "Co-op society-credit to farmers; Panchayat-drinking water; SHG-cattle loans; PHC-polio."}, {"id": 21, "section": "Karnataka GK", "stem": "Which one of the following is not a Hydro Electricity Generation Project in Karnataka?", "options": ["Sharavathi Project", "Kali River Project", "Bhadra Project", "Bhima Project"], "answer": 4, "tip": "The Bhima project is mainly for irrigation, not hydro-power generation."}, {"id": 22, "section": "Economy", "stem": "Which ideologies were mentioned in the Radhakrishnan Report released in 2007? 1. Increasing farmer suicides due to agricultural indebtedness 2. Mediators causing rising debt & interest 3. Importance of education to bridge rural-urban gap 4. Permanent shelter for agrarians", "options": ["1 & 2 only", "2 & 3 only", "1 & 4 only", "All of these"], "answer": 1, "tip": "The Radhakrishnan Report (2007) centred on debt and middlemen-driven farmer suicides."}, {"id": 23, "section": "Economy", "stem": "Who is responsible for the interest rate on deposits in Co-operative societies?", "options": ["President", "Members", "Registrar", "Managing Committee"], "answer": 4, "tip": "The Managing Committee of a co-op society sets deposit interest rates."}, {"id": 24, "section": "Karnataka GK", "stem": "Manaswini Scheme introduced by Government of Karnataka is to protect:", "options": ["Aged people", "Children", "Women", "None of these"], "answer": 3, "tip": "Manaswini is a Karnataka scheme for women's safety/welfare."}, {"id": 25, "section": "Economy", "stem": "Match the measures for price stabilization: 1. Support price policy 2. Public distribution policy 3. Buffer stock 4. Development of cooperatives & regulated markets — a. Stabilises ag. product prices b. Fixes prices for producers/consumers by cutting out mediators c. Govt sets min. purchase prices during inflation d. Protects producers during anti-inflation", "options": ["c a b d", "c b a d", "c d b a", "c a d b"], "answer": 4, "tip": "Support price-govt floor price; PDS-stabilise; Buffer stock-anti-inflation; Co-ops-cut middlemen."}, {"id": 26, "section": "Karnataka GK", "stem": "Consider: 1. Silicon city 2. Start-up city 3. Diamond city 4. IT Hub 5. Pink city. Which of these are NOT applicable to Bangalore City?", "options": ["4 only", "3 & 5 only", "1, 3 & 5 only", "5 only"], "answer": 2, "tip": "Diamond City is Surat; Pink City is Jaipur — neither is Bangalore."}, {"id": 27, "section": "Karnataka GK", "stem": "Statements on the Mysore Tenancy Act 1954: A. Gani should not exceed 1/4. B. Tenancy to tiller protected after 12 years. C. Empowered the farmer to sell the land. D. Owner could reclaim land from tenant for own cultivation.", "options": ["Only A, B, C correct", "A & D are wrong", "A, C & D correct", "Only A, B & D correct"], "answer": 4, "tip": "A, B and D (serviceman/owner resumption) are correct; C is not a feature."}, {"id": 28, "section": "History & Culture", "stem": "Match Authors with Books: i. Nayasena–Dharmamrutha ii. Nagachandra–Ramachandra Charita iii. Nagavarma–Chandobundhi iv. Janna–Yashodhara Charite", "options": ["Only (i), (ii) are wrong.", "Only (ii), (iv) are correct.", "Only (i), (iv) are correct.", "All are correct."], "answer": 4, "tip": "All four Kannada author-work pairs listed are historically correct."}, {"id": 29, "section": "Science", "stem": "Which one of the following is a ferrous metal?", "options": ["Copper", "Lead", "Tin", "Manganese"], "answer": 4, "tip": "Manganese is grouped among ferro-alloy metals used in iron/steel making."}, {"id": 30, "section": "Karnataka GK", "stem": "Pilakula wildlife sanctuary is in which district?", "options": ["Shivamogga", "Chikkamagaluru", "Dakshina Kannada", "Uttara Kannada"], "answer": 3, "tip": "Pilikula is near Mangalore, in Dakshina Kannada district."}, {"id": 31, "section": "Geography & Environment", "stem": "According to the IMD, which storm is classified as a 'Super cyclone' when wind blows at whatever speed?", "options": ["Above 200 km", "Above 100 km", "Above 220 km", "None of these"], "answer": 3, "tip": "IMD: a Super Cyclonic Storm has winds above about 220 km/h."}, {"id": 32, "section": "Geography & Environment", "stem": "Consider: (a) Big Trunk Route–Northern Atlantic Sea Route (b) The Trans-Continental–Darwin & Melbourne Stuart Highways (c) Channel tunnel–Paris & London (d) North Pacific Sea Route–North America & East Asia. Which pair(s) is/are correct?", "options": ["(a) only", "(b) only", "Both (a) and (b)", "Neither (a) nor (b)"], "answer": 1, "tip": "'Big Trunk Route' correctly names the N. Atlantic route; the Stuart Hwy links Darwin-Adelaide, not Melbourne."}, {"id": 33, "section": "Geography & Environment", "stem": "Consider: (a) The rain forest of the Amazon basin is called 'Selvas'. (b) The Semangs are tribal people who live in the Amazon basin.", "options": ["(a) only", "(b) only", "Both (a) and (b)", "Neither (a) nor (b)"], "answer": 1, "tip": "Amazon forest is 'Selvas'; the Semang people are actually from Malaysia."}, {"id": 34, "section": "History & Culture", "stem": "What was the reason for Mahatma Gandhi to organize a Satyagraha for the peasants of Kheda? (a) Administration did not suspend land revenue despite drought. (b) Administration proposed permanent settlement in Gujarat.", "options": ["(a) only", "(b) only", "Both (a) and (b)", "Neither (a) nor (b)"], "answer": 1, "tip": "Kheda Satyagraha (1918) arose because revenue collection wasn't suspended despite crop failure."}, {"id": 35, "section": "History & Culture", "stem": "Reforms in the Civil Services were introduced by", "options": ["Lord Wellesley", "Lord Cornwallis", "William Bentinck", "Robert Clive"], "answer": 2, "tip": "Lord Cornwallis reformed the Civil Services (the Cornwallis Code)."}, {"id": 36, "section": "History & Culture", "stem": "Match: A. Quit India Movement B. Simon Commission C. Khilafat Movement D. Montague-Chelmsford Act — 1. 1927 2. 1920 3. 1942 4. 1919", "options": ["1 3 4 2", "1 3 2 4", "3 1 2 4", "3 1 4 2"], "answer": 3, "tip": "Quit India-1942, Simon-1927, Khilafat-1920, Montagu-Chelmsford Act-1919."}, {"id": 37, "section": "Reasoning & Aptitude", "stem": "Complete the series: 0, 5, 35, 190, 970, ___", "options": ["4815", "4845", "4875", "4895"], "answer": 3, "tip": "Rule: next = prev×5 + 5×position; 970×5+25 = 4875."}, {"id": 38, "section": "Reasoning & Aptitude", "stem": "Shalini bought a washing machine for ₹45,000 (cost price) and sold it at a profit of 20% on the selling price. What is the selling price?", "options": ["₹54,000", "₹56,250", "₹59,750", "None of these"], "answer": 2, "tip": "20% profit on SP: SP = CP/0.8 = 45000/0.8 = ₹56,250."}, {"id": 39, "section": "Reasoning & Aptitude", "stem": "If B=2, C=6, D=24, E=120, F=?", "options": ["600", "840", "720", "152"], "answer": 3, "tip": "Pattern: 2, 2×3, 2×3×4, 2×3×4×5, ...×6 = 720 (factorial growth)."}, {"id": 40, "section": "Reasoning & Aptitude", "stem": "Raju and Ravi together finish a job in 4 days. Raju alone takes 6 days. In how many days will Ravi finish it alone?", "options": ["24 days", "12 days", "6 days", "8 days"], "answer": 2, "tip": "1/Ravi = 1/4 − 1/6 = 1/12 → 12 days alone."}, {"id": 41, "section": "Reasoning & Aptitude", "stem": "A 270 m train running at 120 kmph crosses another train running opposite at 80 kmph in 9 seconds. What is the length of the other train?", "options": ["230 m", "320 m", "260 m", "None of these"], "answer": 1, "tip": "Relative speed 200 kmph ≈55.6 m/s ×9s ≈500 m total; other train = 500-270 = 230 m."}, {"id": 42, "section": "Reasoning & Aptitude", "stem": "Mr. Dinesh borrowed ₹5,00,000 at simple interest: 10% (yr1), 12% (yr2), 11% (yr3). What is the total interest for 3 years?", "options": ["₹1,60,000", "₹1,70,000", "₹1,50,000", "None of these"], "answer": 4, "tip": "10%+12%+11% of ₹5L = ₹1,65,000 — not listed, so 'none of these'."}, {"id": 43, "section": "Reasoning & Aptitude", "stem": "The age gap between A and B now is 2 years. After 8 years, what will the age gap between them be?", "options": ["8 years", "10 years", "12 years", "None of these"], "answer": 4, "tip": "An age gap never changes with time — it stays 2 years, so 'none of these'."}, {"id": 44, "section": "Reasoning & Aptitude", "stem": "If January 1st 2022 falls on Saturday, what day will 2nd July 2022 be?", "options": ["Sunday", "Wednesday", "Friday", "Saturday"], "answer": 4, "tip": "182 days later (182 is divisible by 7) lands on the same weekday: Saturday."}, {"id": 45, "section": "Reasoning & Aptitude", "stem": "In a code HUMANITY is 41526378 and NATURE is 627109. How is HUNTER written?", "options": ["416690", "426709", "416790", "462708"], "answer": 3, "tip": "Matching letters (N,A,T,U) give R=0, E=9 → HUNTER = 416790."}, {"id": 46, "section": "Reasoning & Aptitude", "stem": "Which number comes in place of the blank: 1, 16, 81, 256, ___", "options": ["260", "700", "450", "625"], "answer": 4, "tip": "Series is n^4: 1,16,81,256,625."}, {"id": 47, "section": "Science", "stem": "NaOH solution is", "options": ["amphoteric", "basic", "acidic", "neutral"], "answer": 2, "tip": "Sodium hydroxide is a strong base."}, {"id": 48, "section": "Karnataka GK", "stem": "Which section of the 1961 land reforms law gives a soldier/seaman the right to resume land from a tenant for personal cultivation?", "options": ["Section 14", "Section 16", "Section 20", "Section 15"], "answer": 1, "tip": "Section 14 grants servicemen special resumption rights for personal cultivation."}, {"id": 49, "section": "Karnataka GK", "stem": "Section 26 of the Karnataka Land Reforms Act 1961 makes provision for:", "options": ["Simple Mortgage of Land", "Usufructuary Mortgage of Land", "Long term Mortgage of Land", "Permanent Mortgage of Land"], "answer": 2, "tip": "Section 26 covers usufructuary mortgage of land."}, {"id": 50, "section": "Polity & Governance", "stem": "Tenancy reforms means:", "options": ["Rent Control", "Security of Tenure", "Right to become Owner", "All of these"], "answer": 4, "tip": "Tenancy reform covers rent control, tenure security, and ownership rights."}, {"id": 51, "section": "Reasoning & Aptitude", "stem": "Mean deviation is minimum when deviations are taken from", "options": ["Mean", "Median", "Mode", "Zero"], "answer": 2, "tip": "Mean deviation is minimized when measured from the median."}, {"id": 52, "section": "Science", "stem": "Minamata disease was caused by pollution of water by", "options": ["Lead", "Mercury", "Tin", "Carbon"], "answer": 2, "tip": "Minamata disease (Japan) was caused by mercury-contaminated water."}, {"id": 53, "section": "History & Culture", "stem": "Statements on Badami Chalukyas Virupaksha Temple: (i) Built by Vikramaditya II's wife Lokamahadevi to commemorate his win over the Pallavas. (ii) Chief Architect was Anivaritagunda.", "options": ["Only (i) is correct.", "Only (ii) is correct.", "Both (i) and (ii) are correct.", "Both (i) and (ii) are wrong."], "answer": 3, "tip": "Both historical facts about queen Lokamahadevi and architect Anivaritagunda are true."}, {"id": 54, "section": "Geography & Environment", "stem": "Which of the following is not an Exogenic Geomorphic process?", "options": ["Weathering", "Erosion", "Deposition", "Orogeny"], "answer": 4, "tip": "Orogeny (mountain-building) is an endogenic (tectonic) process."}, {"id": 55, "section": "Economy", "stem": "'AMUL' was founded in the year", "options": ["1936", "1946", "1956", "1966"], "answer": 2, "tip": "Amul was founded in 1946."}, {"id": 56, "section": "History & Culture", "stem": "'Karnata Bala' — which army was known by this name?", "options": ["Hoysala", "Badami Chalukyas", "Vijayanagara Empire", "Rashtrakuta"], "answer": 3, "tip": "'Karnata Bala' referred to the Vijayanagara Empire's powerful army."}, {"id": 57, "section": "Sociology", "stem": "Functional analysis of stratification was propounded by", "options": ["K. Davis", "J. Parsons", "E. Durkheim", "Max Weber"], "answer": 1, "tip": "Kingsley Davis (with Wilbert Moore) propounded the functionalist theory of stratification."}, {"id": 58, "section": "Geography & Environment", "stem": "Statements: (a) 'Prairies' of Canada are a typical Temperate Grassland. (b) Temperate Grasslands are called 'Veld' in South Africa.", "options": ["(a) only", "(b) only", "Both (a) and (b)", "Neither (a) nor (b)"], "answer": 3, "tip": "Prairies (Canada) and Veld (South Africa) are both temperate grasslands."}, {"id": 59, "section": "Karnataka GK", "stem": "The Karnataka Land Reforms Act of 1961 was framed according to the report of which Committee?", "options": ["B.D. Jatti Committee (1957)", "Lesi Miller Committee (1918)", "Chinnappa Reddy Committee (1960)", "Venkataswamy Reddy Committee (1983)"], "answer": 1, "tip": "The Act followed the B.D. Jatti Committee report of 1957."}, {"id": 60, "section": "Sociology", "stem": "Which among the following is the indicator of an open stratification system?", "options": ["Race", "Caste", "Class", "Religion"], "answer": 3, "tip": "Class is an open system — people can move between classes."}, {"id": 61, "section": "Economy", "stem": "Who introduced the banking Ombudsman scheme?", "options": ["Reserve Bank of India", "State Bank of India", "Ministry of Finance", "NABARD"], "answer": 1, "tip": "The RBI introduced the Banking Ombudsman Scheme."}, {"id": 62, "section": "Economy", "stem": "The concept of Zero-Based Budget (ZBB) was given by", "options": ["J.M. Keynes", "R.A. Musgrave", "A.H. Hansen", "Peter A. Pyhrr"], "answer": 4, "tip": "Peter A. Pyhrr introduced the Zero-Based Budgeting concept."}, {"id": 63, "section": "Karnataka GK", "stem": "The first ever Registered bank in Karnataka is", "options": ["Chitaldurga Bank", "Canara Bank", "Corporation Bank", "State Bank of Mysuru"], "answer": 1, "tip": "Chitaldurga Bank is cited as Karnataka's first registered bank."}, {"id": 64, "section": "Polity & Governance", "stem": "Which part of the Indian Constitution deals with the Panchayats?", "options": ["Part IX", "Part IX-A", "Part IX-B", "Part X"], "answer": 1, "tip": "Part IX covers Panchayats (IX-A is Municipalities, IX-B is Co-op societies)."}, {"id": 65, "section": "Economy", "stem": "Who recommends the Minimum Support Prices in India?", "options": ["NABARD", "Ministry of Agriculture", "Commission for Agricultural Costs and Prices", "NITI Aayog"], "answer": 3, "tip": "The CACP recommends Minimum Support Prices."}, {"id": 66, "section": "Science", "stem": "Which type of ecology is dealt with autecology?", "options": ["Synecology", "Individual species ecology", "Community ecology", "Ecosystem ecology"], "answer": 2, "tip": "Autecology studies the ecology of individual species."}, {"id": 67, "section": "Karnataka GK", "stem": "As per the Economic Survey 2021-22, per-capita income of Karnataka State is ___.", "options": ["₹2,36,451", "₹2,78,786", "₹2,22,002", "₹3,71,771"], "answer": 2, "tip": "Karnataka's per-capita income was reported near ₹2,78,786."}, {"id": 68, "section": "Science", "stem": "Statements on ecology: (a) niche definition (b) ecotone = boundary between ecosystems (c) Arctic forests are known as tundra (d) a biome is more extensive than an ecosystem. Which are correct?", "options": ["(a), (b) and (c) only", "(a), (b) and (d) only", "(c) and (d) only", "(a), (b), (c) and (d)"], "answer": 2, "tip": "Tundra is treeless, not forest — statement (c) is false, so (a),(b),(d) hold."}, {"id": 69, "section": "Science", "stem": "Match causes with effects: A. Carbon monoxide B. Carbon dioxide C. Methane D. Sulphur dioxide — 1. Acid rain 2. Explosion 3. Asphyxiation 4. Greenhouse effect", "options": ["2 3 1 4", "3 4 2 1", "1 3 4 2", "4 2 1 3"], "answer": 2, "tip": "CO-asphyxiation, CO2-greenhouse, Methane-explosion, SO2-acid rain."}, {"id": 70, "section": "Geography & Environment", "stem": "Assertion (A): MSW is disposed in TSDF to convert it into organic compost. Reason (R): Organic MSW is converted into compost by worms, called Vermicomposting.", "options": ["Both (A) and (R) are true but (R) is not the correct explanation of (A).", "(A) is true but (R) is false.", "(A) is false, but (R) is true.", "Both (A) and (R) are true and (R) is the correct explanation of (A)."], "answer": 3, "tip": "TSDF handles hazardous waste, not composting; the vermicomposting fact (R) is true but separate."}, {"id": 71, "section": "Geography & Environment", "stem": "Statements on air pollution: (a) CO from incomplete combustion (b) ozone depletion may trigger skin cancer (c) acid rain caused by SOx & NOx (d) India's SO2 standard for residential areas is 80 µg/m³.", "options": ["(a), (b), (c) and (d)", "(a), (c) and (d) only", "(b) and (d) only", "(a), (b) and (c) only"], "answer": 1, "tip": "All four air-pollution facts listed are accurate."}, {"id": 72, "section": "Science", "stem": "Statements: (a) Typhoid fever is caused by viral infection. (b) Infectious hepatitis is caused by bacterial infection. (c) Cholera is caused by bacteria. (d) Amoebic dysentery is caused by protozoal infection.", "options": ["(a), (b), (c) and (d)", "(a), (b) and (c) only", "(c) and (d) only", "(b) and (c) only"], "answer": 3, "tip": "Typhoid and hepatitis statements are swapped/false; cholera (bacteria) and amoebic dysentery (protozoa) are correct."}, {"id": 73, "section": "Geography & Environment", "stem": "The Area method of land filling is most suitable when", "options": ["Area is unsuitable for excavation of trenches.", "Adequate depth of cover material is available at the site.", "The water table is near the surface.", "Natural or artificial depressions exist in the vicinity."], "answer": 3, "tip": "Area method suits flat land where a high water table rules out trenching."}, {"id": 74, "section": "Polity & Governance", "stem": "Match List-I (Doctrine) with List-II (Case): A. Basic Structure B. Eclipse C. Harmonious Construction D. Separation of Power — I. Shankari Prasad v Union of India II. Ram Jawaya v State of Punjab III. R v Waterfield IV. Bhikaji Narain Dhakras v State of MP V. Kesavananda Bharati v State of Kerala", "options": ["V IV I II", "II III IV V", "I III IV II", "III IV V II"], "answer": 1, "tip": "Basic Structure-Kesavananda Bharati; Doctrine of Eclipse-Bhikaji Narain Dhakras case."}, {"id": 75, "section": "Economy", "stem": "Consider components of money supply in India: A. Currency in circulation B. Banker's deposits with RBI C. Other deposits with RBI D. Demand deposits of banks. Which are components of Reserve Money?", "options": ["A and C", "A, B and C", "A, B and D", "B, C and D"], "answer": 2, "tip": "Reserve Money = currency + bankers' deposits + other RBI deposits (not bank demand deposits)."}, {"id": 76, "section": "Polity & Governance", "stem": "Every proclamation issued under Article 352 shall be laid before", "options": ["Lok Sabha and Rajya Sabha", "A and C (Legislative Assembly)", "A, B and C", "All of these"], "answer": 1, "tip": "Emergency proclamations under Art. 352 go before both Houses of Parliament."}, {"id": 77, "section": "Polity & Governance", "stem": "The most significant function of the judiciary is to protect and enforce the ___ of the people guaranteed by the Constitution.", "options": ["Fundamental Duties", "Fundamental Rights", "Directive Principles of State Policy", "All of these"], "answer": 2, "tip": "The judiciary's chief role is safeguarding citizens' Fundamental Rights."}, {"id": 78, "section": "Economy", "stem": "Consider components of the PURA model: A. Road connectivity in villages B. Rural electricity enhancement C. Cyber café establishment in villages D. Hospital construction in rural areas. Which are the major connectivity components?", "options": ["A and D", "A, B and D", "A, B and C", "A, B, C and D"], "answer": 3, "tip": "PURA's connectivity pillars are roads, electricity and e-connectivity — not hospitals."}, {"id": 79, "section": "Economy", "stem": "Statements on 'RESIDEX': A. The index tracks residential property prices based on actual transaction prices. B. It is prepared from secondary data from housing finance companies & banks.", "options": ["A only", "B only", "Both A and B", "Neither A nor B"], "answer": 3, "tip": "RESIDEX draws on both actual transaction and secondary housing-finance data."}, {"id": 80, "section": "Economy", "stem": "The concept of Universal banking in India was recommended by which Committee?", "options": ["Abid Hussain Committee", "S. Padmanabhan Committee", "Y.H. Malegam Committee", "R.H. Khan Committee"], "answer": 4, "tip": "The R.H. Khan Committee (1997) recommended universal banking in India."}, {"id": 81, "section": "Science", "stem": "The inaccuracy in the present Gregorian calendar is ___ second per year.", "options": ["36", "26", "46", "16"], "answer": 2, "tip": "The Gregorian calendar drifts by about 26 seconds per year."}, {"id": 82, "section": "Geography & Environment", "stem": "When the north pole of the Earth leans farthest towards the Sun, it is called", "options": ["Winter solstice", "Summer solstice", "Spring equinox", "Autumnal equinox"], "answer": 2, "tip": "North pole tilted towards the Sun = Summer solstice."}, {"id": 83, "section": "Economy", "stem": "If nominal GDP is equal to real GDP, then:", "options": ["The GDP deflator is equal to zero.", "The GDP deflator is equal to one.", "The GDP deflator is less than one.", "None of these is correct."], "answer": 2, "tip": "If nominal = real GDP, the GDP deflator equals one (100)."}, {"id": 84, "section": "Economy", "stem": "Which of the following statements about FDI is true?", "options": ["FDI causes greater technology transfers to developing countries than to developed countries.", "FDI has little effect on technology transfers, unlike other investment forms.", "FDI more likely promotes growth where protectionist trade policies exist.", "FDI causes fewer technology transfers to developing countries than to developed countries."], "answer": 1, "tip": "FDI is widely cited as bringing greater tech transfer to developing nations."}, {"id": 85, "section": "History & Culture", "stem": "Which sultan styled himself 'The Second Alexander' (Sikandar-i-Sani)?", "options": ["Balban", "Alauddin Khalji", "Muhammad-bin-Tughlaq", "Sikandar Lodi"], "answer": 2, "tip": "Alauddin Khalji styled himself 'Sikandar-i-Sani' (Second Alexander)."}, {"id": 86, "section": "History & Culture", "stem": "Who propounded the 'Drain of Wealth' theory in India?", "options": ["Tilak", "W.C. Banerjee", "W.C. Wacha", "Dadabhai Naoroji"], "answer": 4, "tip": "Dadabhai Naoroji propounded the 'Drain of Wealth' theory."}, {"id": 87, "section": "Science", "stem": "Two row boats moving parallel in the same direction are pulled towards one another. This is explained by", "options": ["Archimedes' principle", "Navier Stokes equation", "Bernoulli's equation", "None of these"], "answer": 3, "tip": "Bernoulli's principle: faster flow between the boats lowers pressure, pulling them together."}, {"id": 88, "section": "Science", "stem": "A listener is moving towards a stationary sound source. The pitch heard is", "options": ["Lower than when at rest", "Higher than when at rest", "Same as when at rest", "None of these"], "answer": 2, "tip": "Doppler effect: moving towards a source raises the perceived pitch."}, {"id": 89, "section": "Science", "stem": "Which of the following is an animal compound, commercially used in perfumes?", "options": ["Muscone", "Vindesine", "Teniposide", "Vincristine"], "answer": 1, "tip": "Muscone (from musk deer) is used commercially in perfumery."}, {"id": 90, "section": "Science", "stem": "Match: A. Vitamin B. Enzyme C. Hormone D. Protein — 1. Pepsin 2. Carotene 3. Keratin 4. Progesterone", "options": ["1 2 3 4", "2 1 4 3", "2 1 3 4", "1 2 4 3"], "answer": 2, "tip": "Vitamin-Carotene, Enzyme-Pepsin, Hormone-Progesterone, Protein-Keratin."}, {"id": 91, "section": "History & Culture", "stem": "By the treaty of Allahabad (1765), the East India Company obtained", "options": ["Trading rights over the Coromandel coast.", "Right to interfere in the politics of Delhi.", "Diwani rights of Bengal, Bihar and Orissa.", "Acceptance by the Nawab of Bengal to build a fort at Hugli."], "answer": 3, "tip": "The Treaty of Allahabad (1765) granted the Company Diwani rights over Bengal, Bihar, Orissa."}, {"id": 92, "section": "Karnataka GK", "stem": "Who implemented Commissioner rule in Mysore?", "options": ["William Bentinck", "Wellesley", "Clive", "Warren Hastings"], "answer": 1, "tip": "Lord William Bentinck imposed Commissioner's rule in Mysore (1831)."}, {"id": 93, "section": "Geography & Environment", "stem": "Total number of Ramsar sites in India:", "options": ["74", "54", "75", "76"], "answer": 3, "tip": "India had 75 Ramsar sites as of late 2023."}, {"id": 94, "section": "Science", "stem": "The pentose sugar found in DNA is", "options": ["Arabinose", "Xylose", "Ribose", "Ribulose"], "answer": 3, "tip": "Ribose is the pentose sugar associated with nucleic acids among these options."}, {"id": 95, "section": "Science", "stem": "Which micro-organism is used to remove oil spills from the ocean?", "options": ["Nitromonas species", "Azotobacter species", "Lactobacillus species", "Pseudomonas putida"], "answer": 4, "tip": "Pseudomonas putida is the well-known oil-spill-degrading bacterium."}, {"id": 96, "section": "Science", "stem": "In axonal conduction of nerve impulse, which statement is true?", "options": ["A resting neuron is positively charged inside and outside.", "The axonal membrane is more permeable to Na+ and less to K+ at rest.", "During repolarization, Na+ gates open and Na+ is pumped out.", "During depolarization, Na+ gates open and Na+ flows in."], "answer": 4, "tip": "Depolarization = voltage-gated Na+ channels open, letting Na+ flow in."}, {"id": 97, "section": "Polity & Governance", "stem": "The following is NOT a special feature of the speaker in Lok Sabha:", "options": ["When the house is dissolved, the speaker does not vacate his office.", "He continues in office until a new speaker is appointed.", "Parliament is empowered to fix his salary and allowances.", "The first session of the new assembly will be presided over by him."], "answer": 4, "tip": "The pro-tem Speaker, not the outgoing Speaker, presides over the first sitting."}, {"id": 98, "section": "Polity & Governance", "stem": "Who is the Chairman of the 22nd Law Commission of India?", "options": ["Justice Chandrachud", "Justice Rituraj Awasthi", "Justice Hegde", "Justice Kania"], "answer": 2, "tip": "Justice Ritu Raj Awasthi chaired the 22nd Law Commission of India."}, {"id": 99, "section": "Science", "stem": "The enzyme responsible for the emission of light by fireflies is", "options": ["Amylase", "DNase", "Luciferase", "Lipase"], "answer": 3, "tip": "Luciferase is the enzyme behind firefly bioluminescence."}, {"id": 100, "section": "Polity & Governance", "stem": "According to the following schedule, members of parliament should take oath of affirmation:", "options": ["First Schedule", "Second Schedule", "Third Schedule", "Fourth Schedule"], "answer": 3, "tip": "The Third Schedule of the Constitution prescribes oaths/affirmations for MPs."}];
+    const RC_PASSAGES = {};
+    const STORAGE_KEY = "coop_inspector_gk_mock_v1";
+    const TOTAL_SECONDS = 120 * 60;
+    const SECTIONS = ["Geography & Environment", "Karnataka GK", "Polity & Governance", "Economy", "Science", "History & Culture", "Reasoning & Aptitude", "Sociology"];
+
+    let state = {
+      mode: "exam",
+      activeSection: "All",
+      currentIdx: 0,
+      answers: {},
+      marked: {},
+      secondsLeft: TOTAL_SECONDS,
+      submitted: false,
+      reviewFilter: "all"
+    };
+    let timerHandle = null;
+
+    const startScreen = document.getElementById("startScreen");
+    const testScreen = document.getElementById("testScreen");
+    const resultsScreen = document.getElementById("resultsScreen");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const topSubmitBtn = document.getElementById("topSubmitBtn");
+
+    function isCorrectChoice(q, choice) {
+      if (!choice) return false;
+      if (Array.isArray(q.answer)) return q.answer.includes(choice);
+      return q.answer === choice;
+    }
+
+    const OPT_LETTERS = ["", "1", "2", "3", "4"];
+    function keyLabel(q) {
+      return Array.isArray(q.answer) ? q.answer.map(n => OPT_LETTERS[n]).join(" or ") : OPT_LETTERS[q.answer];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderTopicSummary() {
+      const wrap = document.getElementById("topicSummaryChips");
+      wrap.innerHTML = "";
+      SECTIONS.forEach(s => {
+        const cnt = QUESTIONS.filter(q => q.section === s).length;
+        const el = document.createElement("div");
+        el.className = "topic-chip";
+        el.innerHTML = `${escapeHtml(s)} <span>${cnt} Qs</span>`;
+        wrap.appendChild(el);
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          currentIdx: state.currentIdx,
+          answers: state.answers,
+          marked: state.marked,
+          secondsLeft: state.secondsLeft,
+          submitted: state.submitted
+        }));
+      } catch (e) {}
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const p = JSON.parse(raw);
+        if (!p || p.submitted) return null;
+        if (Object.keys(p.answers || {}).length === 0 && p.secondsLeft === TOTAL_SECONDS) return null;
+        return p;
+      } catch (e) { return null; }
+    }
+
+    function clearSavedState() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function startTimer() {
+      if (timerHandle) clearInterval(timerHandle);
+      if (state.mode !== "exam") { timerDisplay.classList.add("hidden"); return; }
+      timerDisplay.classList.remove("hidden");
+      const tick = () => {
+        timerDisplay.textContent = `⏱ ${formatTime(state.secondsLeft)}`;
+        timerDisplay.classList.toggle("warn", state.secondsLeft <= 600);
+        if (state.secondsLeft <= 0) {
+          clearInterval(timerHandle);
+          submitTest(true);
+          return;
+        }
+        state.secondsLeft -= 1;
+        if (state.secondsLeft % 5 === 0) saveState();
+      };
+      tick();
+      timerHandle = setInterval(tick, 1000);
+    }
+
+    function renderTopicBar() {
+      const bar = document.getElementById("topicFilterBar");
+      bar.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `sec-tab ${state.activeSection === "All" ? "active" : ""}`;
+      allBtn.textContent = "All (100)";
+      allBtn.onclick = () => { state.activeSection = "All"; renderTopicBar(); renderPalette(); };
+      bar.appendChild(allBtn);
+
+      SECTIONS.forEach(s => {
+        const list = QUESTIONS.filter(q => q.section === s);
+        const ansCnt = list.filter(q => state.answers[q.id]).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sec-tab ${state.activeSection === s ? "active" : ""}`;
+        btn.textContent = `${s} (${ansCnt}/${list.length})`;
+        btn.onclick = () => {
+          state.activeSection = s;
+          const firstIdx = QUESTIONS.findIndex(q => q.section === s);
+          if (firstIdx >= 0) state.currentIdx = firstIdx;
+          renderTopicBar();
+          renderQuestion();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIdx];
+      document.getElementById("qNumBadge").textContent = `Q ${q.id} / 100`;
+      document.getElementById("qTopicBadge").textContent = q.section;
+
+      const markBtn = document.getElementById("markBtn");
+      const isMarked = !!state.marked[q.id];
+      markBtn.textContent = isMarked ? "★ Marked for Review" : "☆ Mark for Review";
+      markBtn.style.borderColor = isMarked ? "var(--purple)" : "";
+      markBtn.style.color = isMarked ? "var(--purple)" : "";
+
+      const rcBox = document.getElementById("rcPassageBox");
+      if (q.passage_id && RC_PASSAGES[q.passage_id]) {
+        document.getElementById("rcPassageTitle").textContent = RC_PASSAGES[q.passage_id].title;
+        document.getElementById("rcPassageText").textContent = RC_PASSAGES[q.passage_id].text;
+        rcBox.classList.remove("hidden");
+      } else {
+        rcBox.classList.add("hidden");
+      }
+
+      document.getElementById("qStemMain").textContent = q.stem;
+      const stemSub = document.getElementById("qStemSub");
+      if (q.stem_kn) {
+        stemSub.textContent = q.stem_kn;
+        stemSub.classList.remove("hidden");
+      } else {
+        stemSub.classList.add("hidden");
+      }
+
+      const diagBox = document.getElementById("qDiagramBox");
+      if (q.diagram_html) { diagBox.innerHTML = q.diagram_html; diagBox.classList.remove("hidden"); }
+      else { diagBox.innerHTML = ""; diagBox.classList.add("hidden"); }
+
+      const optsWrap = document.getElementById("optionsList");
+      optsWrap.innerHTML = "";
+      const chosen = state.answers[q.id];
+      const showKey = state.mode === "practice" && !!chosen;
+
+      q.options.forEach((optText, i) => {
+        const num = i + 1;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        if (showKey) {
+          if (isCorrectChoice(q, num)) btn.classList.add("correct");
+          else if (num === chosen) btn.classList.add("wrong");
+        } else if (num === chosen) {
+          btn.classList.add("selected");
+        }
+        if (q.options_html && q.options_html[i]) {
+          btn.innerHTML = `<span class="opt-key">${num}</span><span class="opt-svg">${q.options_html[i]}</span>`;
+        } else {
+          const knText = (q.options_kn && q.options_kn[i] && q.options_kn[i] !== optText)
+            ? `<span class="opt-sub kn">${escapeHtml(q.options_kn[i])}</span>`
+            : "";
+          btn.innerHTML = `<span class="opt-key">${OPT_LETTERS[num]}</span><span class="opt-main kn">${escapeHtml(optText)}${knText}</span>`;
+        }
+        btn.onclick = () => selectOption(num);
+        optsWrap.appendChild(btn);
+      });
+
+      const fb = document.getElementById("practiceFeedback");
+      const tipEl = document.getElementById("practiceTip");
+      if (showKey) {
+        fb.classList.remove("hidden", "ok", "bad");
+        if (isCorrectChoice(q, chosen)) {
+          fb.classList.add("ok");
+          fb.textContent = `✓ Correct! (+1) Key: (${keyLabel(q)}).`;
+        } else {
+          fb.classList.add("bad");
+          fb.textContent = `✗ Incorrect (−0.25). Your Choice: (${OPT_LETTERS[chosen]}) • Key: (${keyLabel(q)}).`;
+        }
+        tipEl.classList.remove("hidden");
+        tipEl.innerHTML = `<strong>💡 Rule / Fact:</strong> ${escapeHtml(q.tip)}`;
+      } else {
+        fb.classList.add("hidden");
+        tipEl.classList.add("hidden");
+      }
+
+      document.getElementById("prevBtn").disabled = state.currentIdx === 0;
+      document.getElementById("nextBtn").textContent = state.currentIdx === QUESTIONS.length - 1 ? "Review / Submit" : "Save & Next →";
+      renderTopicBar();
+      renderPalette();
+    }
+
+    function selectOption(num) {
+      state.answers[QUESTIONS[state.currentIdx].id] = num;
+      saveState();
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+      let cAns = 0, cMark = 0, cBoth = 0;
+      QUESTIONS.forEach((q, idx) => {
+        const hasAns = !!state.answers[q.id];
+        const hasMark = !!state.marked[q.id];
+        if (hasAns && hasMark) cBoth++;
+        else if (hasAns) cAns++;
+        else if (hasMark) cMark++;
+
+        if (state.activeSection !== "All" && q.section !== state.activeSection) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "p-btn";
+        if (idx === state.currentIdx) btn.classList.add("current");
+        if (hasAns && hasMark) btn.classList.add("marked-answered");
+        else if (hasAns) btn.classList.add("answered");
+        else if (hasMark) btn.classList.add("marked");
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          state.currentIdx = idx;
+          saveState();
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+      const totalAns = cAns + cBoth;
+      document.getElementById("answeredCounter").textContent = `${totalAns} / 100`;
+      document.getElementById("cntAns").textContent = `Answered: ${cAns}`;
+      document.getElementById("cntUnans").textContent = `Unanswered: ${100 - totalAns - cMark}`;
+      document.getElementById("cntMark").textContent = `Marked: ${cMark}`;
+      document.getElementById("cntBoth").textContent = `Ans+Mark: ${cBoth}`;
+    }
+
+    function startTest(resumeData = null) {
+      if (resumeData) {
+        state = { ...state, ...resumeData, submitted: false };
+      } else {
+        state.currentIdx = 0;
+        state.answers = {};
+        state.marked = {};
+        state.secondsLeft = TOTAL_SECONDS;
+        state.submitted = false;
+        state.activeSection = "All";
+      }
+      startScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      testScreen.classList.remove("hidden");
+      topSubmitBtn.classList.remove("hidden");
+      renderQuestion();
+      startTimer();
+      saveState();
+    }
+
+    function openSubmitModal() {
+      const ansCnt = Object.keys(state.answers).length;
+      const markCnt = Object.keys(state.marked).length;
+      document.getElementById("submitModalMsg").textContent =
+        `You have answered ${ansCnt} of 100 questions (${100 - ansCnt} unanswered, ${markCnt} marked for review). Submit now to grade against the answer key (+1 / −0.25)?`;
+      document.getElementById("submitModal").classList.remove("hidden");
+    }
+
+    function submitTest(auto = false) {
+      if (!auto) { openSubmitModal(); return; }
+      document.getElementById("submitModal").classList.add("hidden");
+      if (timerHandle) clearInterval(timerHandle);
+      state.submitted = true;
+      clearSavedState();
+
+      testScreen.classList.add("hidden");
+      topSubmitBtn.classList.add("hidden");
+      timerDisplay.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+      renderResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderResults() {
+      let correct = 0, wrong = 0, skip = 0;
+      const bySec = {};
+      SECTIONS.forEach(s => { bySec[s] = { total: 0, correct: 0, wrong: 0, skip: 0, marks: 0 }; });
+
+      QUESTIONS.forEach(q => {
+        const b = bySec[q.section];
+        b.total += 1;
+        const ans = state.answers[q.id];
+        if (!ans) { skip += 1; b.skip += 1; }
+        else if (isCorrectChoice(q, ans)) { correct += 1; b.correct += 1; b.marks += 1; }
+        else { wrong += 1; b.wrong += 1; b.marks -= 0.25; }
+      });
+
+      const netScore = +(correct - wrong * 0.25).toFixed(2);
+      const att = correct + wrong;
+      const acc = att ? Math.round((correct / att) * 100) : 0;
+      const spent = state.mode === "exam" ? formatTime(TOTAL_SECONDS - state.secondsLeft) : "Self-Paced";
+
+      document.getElementById("finalScoreText").textContent = `${netScore} / 100`;
+      document.getElementById("finalMetaText").textContent = `Accuracy: ${acc}% • Penalty: −${+(wrong * 0.25).toFixed(2)} • Time: ${spent}`;
+      document.getElementById("kpiCorrect").textContent = correct;
+      document.getElementById("kpiWrong").textContent = wrong;
+      document.getElementById("kpiSkip").textContent = skip;
+      document.getElementById("kpiAcc").textContent = `${acc}%`;
+
+      const tbody = document.getElementById("topicTableBody");
+      tbody.innerHTML = "";
+      SECTIONS.forEach(s => {
+        const b = bySec[s];
+        const tAtt = b.correct + b.wrong;
+        const tAcc = tAtt ? Math.round((b.correct / tAtt) * 100) : 0;
+        let cls = "status-mid", lbl = "Moderate";
+        if (tAtt === 0) { cls = "status-weak"; lbl = "Not Attempted"; }
+        else if (tAcc >= 75) { cls = "status-strong"; lbl = "Strong"; }
+        else if (tAcc < 55) { cls = "status-weak"; lbl = "Weak Area"; }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(s)}</strong></td>
+          <td>${b.total}</td>
+          <td style="color:var(--success);font-weight:700;">${b.correct}</td>
+          <td style="color:var(--danger);font-weight:700;">${b.wrong}</td>
+          <td>${b.skip}</td>
+          <td><strong>${+b.marks.toFixed(2)}</strong> / ${b.total}</td>
+          <td>${tAcc}%</td>
+          <td><span class="status-pill ${cls}">${lbl}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const wrap = document.getElementById("reviewList");
+      wrap.innerHTML = "";
+      const f = state.reviewFilter;
+      const filtered = QUESTIONS.filter(q => {
+        const ans = state.answers[q.id];
+        const ok = isCorrectChoice(q, ans);
+        if (f === "correct") return ok;
+        if (f === "wrong") return ans && !ok;
+        if (f === "skip") return !ans;
+        if (f === "marked") return !!state.marked[q.id];
+        return true;
+      });
+      if (!filtered.length) {
+        wrap.innerHTML = `<p style="color:var(--ink-muted);padding:14px 0;">No questions match this filter.</p>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const ans = state.answers[q.id];
+        const ok = isCorrectChoice(q, ans);
+        const cls = !ans ? "rev-skip" : (ok ? "rev-correct" : "rev-wrong");
+        const statusTxt = !ans
+          ? `Unattempted • Key: (${keyLabel(q)})`
+          : (ok ? `✓ Correct (+1)` : `✗ Your Ans: (${OPT_LETTERS[ans]}) • Key: (${keyLabel(q)}) (−0.25)`);
+
+        const optsHtml = q.options.map((o, i) => {
+          const num = i + 1;
+          let oCls = "rev-opt kn";
+          if (isCorrectChoice(q, num)) oCls += " is-key";
+          else if (num === ans && !ok) oCls += " is-wrong";
+          if (q.options_html && q.options_html[i]) {
+            return `<div class="${oCls}" style="display:flex;align-items:center;gap:8px;"><strong>(${num})</strong> ${q.options_html[i]} <span>${escapeHtml(o)}</span></div>`;
+          }
+          const knOpt = (q.options_kn && q.options_kn[i] && q.options_kn[i] !== o)
+            ? ` / ${escapeHtml(q.options_kn[i])}` : "";
+          return `<div class="${oCls}"><strong>(${OPT_LETTERS[num]})</strong> ${escapeHtml(o)}${knOpt}</div>`;
+        }).join("");
+
+        const revPassageHtml = (q.passage_id && RC_PASSAGES[q.passage_id])
+          ? `<details style="margin-bottom:8px;font-size:13px;color:#0f172a;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:7px 11px;"><summary style="cursor:pointer;font-weight:700;color:var(--primary);">${escapeHtml(RC_PASSAGES[q.passage_id].title)}</summary><div style="margin-top:6px;white-space:pre-line;line-height:1.6;">${escapeHtml(RC_PASSAGES[q.passage_id].text)}</div></details>`
+          : "";
+
+        const knStemHtml = q.stem_kn
+          ? `<div class="kn" style="font-size:13.5px;color:var(--ink-muted);white-space:pre-line;margin-bottom:4px;">${escapeHtml(q.stem_kn)}</div>`
+          : "";
+
+        const card = document.createElement("div");
+        card.className = `review-item ${cls}`;
+        card.innerHTML = `
+          <div class="review-top">
+            <div><span class="q-num">Q${q.id}</span> <span class="q-sec-pill">${escapeHtml(q.section)}</span></div>
+            <div style="font-size:12.5px;font-weight:700;color:${!ans ? '#475569' : (ok ? 'var(--success)' : 'var(--danger)')};">${statusTxt}</div>
+          </div>
+          ${revPassageHtml}
+          <div class="kn" style="font-weight:600;white-space:pre-line;margin-bottom:4px;">${escapeHtml(q.stem)}</div>
+          ${knStemHtml}
+          ${q.diagram_html ? q.diagram_html : ""}
+          <div class="review-opts">${optsHtml}</div>
+          <div class="tip-box kn"><strong>💡 Rule / Fact:</strong> ${escapeHtml(q.tip)}</div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function exportCSV() {
+      const rows = [["Q_No", "Section", "Your_Answer", "Key", "Status", "Marks", "Explanation_Tip"]];
+      QUESTIONS.forEach(q => {
+        const ans = state.answers[q.id] || "";
+        let status = "Unattempted", marks = 0;
+        if (isCorrectChoice(q, ans)) { status = "Correct"; marks = 1; }
+        else if (ans) { status = "Wrong"; marks = -0.25; }
+        const safeTip = `"${String(q.tip || "").replace(/"/g, '""')}"`;
+        rows.push([q.id, `"${q.section}"`, ans ? OPT_LETTERS[ans] : "-", `"${keyLabel(q)}"`, status, marks, safeTip]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Co-op_Inspector_GK_Mock_Scorecard.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Bindings
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        state.mode = card.dataset.mode;
+      });
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => startTest(null));
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.currentIdx > 0) { state.currentIdx -= 1; saveState(); renderQuestion(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (state.currentIdx < QUESTIONS.length - 1) { state.currentIdx += 1; saveState(); renderQuestion(); }
+      else submitTest(false);
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      delete state.answers[QUESTIONS[state.currentIdx].id];
+      saveState();
+      renderQuestion();
+    });
+    document.getElementById("markBtn").addEventListener("click", () => {
+      const id = QUESTIONS[state.currentIdx].id;
+      if (state.marked[id]) delete state.marked[id];
+      else state.marked[id] = true;
+      saveState();
+      renderQuestion();
+    });
+
+    document.getElementById("sideSubmitBtn").addEventListener("click", () => submitTest(false));
+    topSubmitBtn.addEventListener("click", () => submitTest(false));
+    document.getElementById("cancelSubmitBtn").addEventListener("click", () => {
+      document.getElementById("submitModal").classList.add("hidden");
+    });
+    document.getElementById("confirmSubmitBtn").addEventListener("click", () => submitTest(true));
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCSV);
+    document.getElementById("retakeBtn").addEventListener("click", () => {
+      resultsScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.querySelectorAll("#reviewFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#reviewFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.reviewFilter = btn.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (testScreen.classList.contains("hidden")) return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      const k = e.key.toLowerCase();
+      if (k === "1" || k === "a") selectOption(1);
+      else if (k === "2" || k === "b") selectOption(2);
+      else if (k === "3" || k === "c") selectOption(3);
+      else if (k === "4" || k === "d") selectOption(4);
+      else if (k === "arrowright" && state.currentIdx < QUESTIONS.length - 1) { state.currentIdx += 1; saveState(); renderQuestion(); }
+      else if (k === "arrowleft" && state.currentIdx > 0) { state.currentIdx -= 1; saveState(); renderQuestion(); }
+      else if (k === "m") document.getElementById("markBtn").click();
+      else if (k === "x") document.getElementById("clearBtn").click();
+    });
+
+    renderTopicSummary();
+    const saved = loadSavedState();
+    if (saved) {
+      const cnt = Object.keys(saved.answers || {}).length;
+      document.getElementById("resumeText").textContent =
+        `Unfinished attempt found (${cnt}/100 answered, ${formatTime(saved.secondsLeft)} remaining).`;
+      document.getElementById("resumeBanner").classList.remove("hidden");
+      document.getElementById("resumeBtn").onclick = () => startTest(saved);
+      document.getElementById("discardBtn").onclick = () => {
+        clearSavedState();
+        document.getElementById("resumeBanner").classList.add("hidden");
+      };
+    }
+  </script>
+</body>
+</html>
